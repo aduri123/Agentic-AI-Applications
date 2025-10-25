@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Building the Agentic AI Applications for GIS Decision Systems</title>
+  <meta name="description" content="Unified, tabbed single-page view combining seven Agentic GIS domains with SPAR mapping." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#F7FAFF; --bg2:#EEF4FF; --ink:#0B1220; --card:#ffffff;
+      --accent:#1F3A8A; --accent-2:#2563EB; --accent-3:#111827;
+      --shadow:0 12px 28px rgba(2,12,27,.10), 0 3px 8px rgba(2,12,27,.06);
+      --radius:18px;
+    }
+    *{box-sizing:border-box} html,body{margin:0;padding:0}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,Helvetica,sans-serif;color:var(--ink);
+         background: radial-gradient(1200px 600px at 50% -50%, var(--bg1), transparent),
+                     linear-gradient(180deg, var(--bg1), var(--bg2)); line-height:1.55;}
+    .wrap{max-width:1200px;margin:0 auto;padding:24px}
+    header{text-align:center;padding:28px 12px 10px}
+    h1{font-family:Montserrat,Inter,sans-serif;font-size:clamp(26px,3.4vw,44px);margin:6px 0 8px;color:#0b1a3a}
+    h2{font-size:clamp(18px,2.2vw,24px);margin:2px 0 10px;color:#0b2c68}
+    .muted{color:#475569;font-size:14px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px auto 8px}
+    .tab-btn{
+      border:1px solid rgba(2,12,27,.10); background:#fff; padding:10px 14px; border-radius:999px;
+      cursor:pointer; box-shadow:var(--shadow); font-weight:700; font-size:14px;
+    }
+    .tab-btn[aria-selected="true"]{ background:#1F3A8A; color:#fff; border-color:#1F3A8A; }
+    .panel{display:none; margin-top:18px}
+    .panel.active{display:block}
+    .card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);border:1px solid rgba(2,12,27,.06);margin-top:16px}
+    .table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid rgba(2,12,27,.08);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);margin-top:8px}
+    .table th,.table td{padding:12px 14px;border-bottom:1px solid rgba(2,12,27,.06)}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .chip{padding:6px 10px;border-radius:999px;background:#ECFEFF;color:#0E7490;border:1px solid #A5F3FC;font-weight:700;font-size:12px}
+    footer.footer{text-align:center;font-size:13px;color:#475569;padding:28px 12px 48px}
+  
+    /* SPAR ribbon */
+    .spar-ribbon{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+    .spar-pill{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:999px;
+               background:#fff;border:1px solid rgba(2,12,27,.10);box-shadow:var(--shadow);font-weight:700;font-size:13px}
+    .spar-badge{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:999px;
+                color:#fff;font-weight:800;font-size:12px}
+    .spar-1{background:#0ea5e9}  /* Sense */
+    .spar-2{background:#f59e0b}  /* Plan  */
+    .spar-3{background:#22c55e}  /* Act   */
+    .spar-4{background:#8b5cf6}  /* Reflect */
+    .spar-sub{font-weight:600;color:#334155}
+
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Building the Agentic AI Applications for GIS Decision Systems</h1>
+      <div class="muted">A unified, technically framed demo: Assistant → Agent → Agentic GIS, explicitly mapped to the SPAR loop (Sense • Plan • Act • Reflect).</div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Agentic GIS Domains">
+      <button class="tab-btn" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true">Land Registry</button>
+<button class="tab-btn" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false">Real Estate</button>
+<button class="tab-btn" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false">Urban Planning</button>
+<button class="tab-btn" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false">Urban Policy</button>
+<button class="tab-btn" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false">Sewerage & Sanitation</button>
+<button class="tab-btn" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false">Environmental & Natural Resources</button>
+<button class="tab-btn" role="tab" id="tab-6" aria-controls="panel-6" aria-selected="false">Remote Sensing & EO</button>
+    </nav>
+
+    
+    <section id="panel-0" class="panel" role="tabpanel" aria-labelledby="tab-0">
+      <div class="card">
+        <h2>Agentic GIS — Land Registry</h2>
+        <p class="muted">Title Transfer & Parcel Integrity using Assistant → Agent → Agentic GIS</p>
+        <section class="card">
+          <h2>Stage-by-Stage</h2>
+
+          <div class="spar-ribbon" aria-label="SPAR mapping">
+            <div class="spar-pill"><span class="spar-badge spar-1">1</span>Sense<span class="spar-sub">• ingest data & context</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-2">2</span>Plan<span class="spar-sub">• decide rules & steps</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-3">3</span>Act<span class="spar-sub">• run tools & workflows</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-4">4</span>Reflect<span class="spar-sub">• learn & improve</span></div>
+          </div>
+
+          
+      <table class="table">
+        <thead>
+          <tr><th>Stage</th><th>Description</th><th>Land Registry Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+      <td><strong>Assistant</strong></td>
+      <td>Answers process & policy questions; guides the applicant.</td>
+      <td>Lists required deeds/IDs/NOCs/fees; shares forms and appointment slots.</td>
+    </tr>
+<tr>
+      <td><strong>AI Agent</strong></td>
+      <td>Plans & executes verification tasks via APIs/tools.</td>
+      <td>Fetches parcel & owner; runs title search (mortgages, liens, caveats, easements); validates documents; calculates fees; drafts deed/visit slip.</td>
+    </tr>
+<tr>
+      <td><strong>Agentic GIS</strong></td>
+      <td>Coordinates agents with spatial checks & reflection.</td>
+      <td><ul><li><b>Topology Agent</b>: boundary vs survey control; overlaps/gaps.</li><li><b>Legal Agent</b>: reconciles encumbrances.</li><li><b>Registry Agent</b>: updates title & cadastral map.</li></ul></td>
+    </tr>
+        </tbody>
+      </table>
+    
+          <h3>Key Datasets &amp; Constraints</h3>
+          <div class="chips"><span class="chip">Parcel Fabric</span><span class="chip">Title Register</span><span class="chip">Deeds & Mortgages</span><span class="chip">Liens/Caveats</span><span class="chip">Easements/ROW</span><span class="chip">Survey Control</span><span class="chip">Cadastral Map</span><span class="chip">Address Gazetteer</span><span class="chip">NOC Services</span></div>
+          <p class="muted" style="margin-top:10px"><b>SPAR mapping</b> — <b>Sense</b>: Registry/ArcGIS/OGC APIs ·
+            <b>Plan</b>: title & spatial rules · <b>Act</b>: geoprocessing + register update · <b>Reflect</b>: Evaluate outcomes, track accuracy, and refine rules/models for continuous improvement</p>
+        </section>
+      </div>
+    </section>
+    
+
+    <section id="panel-1" class="panel" role="tabpanel" aria-labelledby="tab-1">
+      <div class="card">
+        <h2>Agentic GIS — Real Estate</h2>
+        <p class="muted">Transaction due diligence, valuation & compliance using Assistant → Agent → Agentic GIS</p>
+        <section class="card">
+          <h2>Stage-by-Stage</h2>
+
+          <div class="spar-ribbon" aria-label="SPAR mapping">
+            <div class="spar-pill"><span class="spar-badge spar-1">1</span>Sense<span class="spar-sub">• ingest data & context</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-2">2</span>Plan<span class="spar-sub">• decide rules & steps</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-3">3</span>Act<span class="spar-sub">• run tools & workflows</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-4">4</span>Reflect<span class="spar-sub">• learn & improve</span></div>
+          </div>
+
+          
+      <table class="table">
+        <thead>
+          <tr><th>Stage</th><th>Description</th><th>Real Estate Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+      <td><strong>Assistant</strong></td>
+      <td>Answers buyer/seller/broker questions; provides market facts.</td>
+      <td>Explains zoning, FAR, allowable uses, comps, indicative fees.</td>
+    </tr>
+<tr>
+      <td><strong>AI Agent</strong></td>
+      <td>Plans & executes data pulls and checks via APIs/tools.</td>
+      <td>Aggregates parcel, utilities, flood risk, transport access; fetches comps; estimates valuation; drafts checklist & MoU.</td>
+    </tr>
+<tr>
+      <td><strong>Agentic GIS</strong></td>
+      <td>Coordinates multiple agents with spatial analytics & reflection.</td>
+      <td><ul><li><b>Compliance Agent</b>: zoning/setbacks.</li><li><b>Risk Agent</b>: flood/noise/air-quality.</li><li><b>Valuation Agent</b>: hedonic model with spatial features.</li><li><b>Deal Desk Agent</b>: bilingual report & insights.</li></ul></td>
+    </tr>
+        </tbody>
+      </table>
+    
+          <h3>Key Datasets &amp; Constraints</h3>
+          <div class="chips"><span class="chip">Parcel Fabric</span><span class="chip">Sales Comps</span><span class="chip">Valuation Roll</span><span class="chip">Zoning/FAR</span><span class="chip">Utilities</span><span class="chip">Transport Access</span><span class="chip">Environmental Risk</span><span class="chip">Amenities/POIs</span><span class="chip">Demographics</span></div>
+          <p class="muted" style="margin-top:10px"><b>SPAR mapping</b> — <b>Sense</b>: market/registry/SDI APIs ·
+            <b>Plan</b>: valuation & compliance rules · <b>Act</b>: overlays, scoring, report generation · <b>Reflect</b>: Evaluate outcomes, track accuracy, and refine rules/models for continuous improvement</p>
+        </section>
+      </div>
+    </section>
+    
+
+    <section id="panel-2" class="panel" role="tabpanel" aria-labelledby="tab-2">
+      <div class="card">
+        <h2>Agentic GIS — Urban Planning</h2>
+        <p class="muted">Master plans, site plan reviews & infrastructure coordination using Assistant → Agent → Agentic GIS</p>
+        <section class="card">
+          <h2>Stage-by-Stage</h2>
+
+          <div class="spar-ribbon" aria-label="SPAR mapping">
+            <div class="spar-pill"><span class="spar-badge spar-1">1</span>Sense<span class="spar-sub">• ingest data & context</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-2">2</span>Plan<span class="spar-sub">• decide rules & steps</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-3">3</span>Act<span class="spar-sub">• run tools & workflows</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-4">4</span>Reflect<span class="spar-sub">• learn & improve</span></div>
+          </div>
+
+          
+      <table class="table">
+        <thead>
+          <tr><th>Stage</th><th>Description</th><th>Urban Planning Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+      <td><strong>Assistant</strong></td>
+      <td>Explains applicable codes by parcel and summarizes submission needs.</td>
+      <td>Returns rules/forms for a given parcel.</td>
+    </tr>
+<tr>
+      <td><strong>AI Agent</strong></td>
+      <td>Collects spatial data and validates the site plan against regulations.</td>
+      <td>Overlays zoning, buffers, road access; checks FAR/height/setbacks; drafts review notes.</td>
+    </tr>
+<tr>
+      <td><strong>Agentic GIS</strong></td>
+      <td>Coordinates multi-agent checks and issues a decision package.</td>
+      <td><ul><li><b>Compliance Agent</b>: geoprocessing (setbacks, coverage, parking).</li><li><b>Mobility Agent</b>: access/traffic, public transport proximity.</li><li><b>Utilities Agent</b>: capacity & conflict detection.</li><li><b>Reporting Agent</b>: bilingual decision letter.</li></ul></td>
+    </tr>
+        </tbody>
+      </table>
+    
+          <h3>Key Datasets &amp; Constraints</h3>
+          <div class="chips"><span class="chip">Parcel Fabric</span><span class="chip">Zoning & Land-Use</span><span class="chip">Setbacks/FAR/Height</span><span class="chip">Road Network & ROW</span><span class="chip">Public Transport</span><span class="chip">Utilities</span><span class="chip">Environmental Buffers</span><span class="chip">POIs & Amenities</span><span class="chip">Design Standards</span></div>
+          <p class="muted" style="margin-top:10px"><b>SPAR mapping</b> — <b>Sense</b>: SDI/Portal/OGC ·
+            <b>Plan</b>: rule-based & scenario analysis · <b>Act</b>: overlays, checks, report · <b>Reflect</b>: Evaluate outcomes, track accuracy, and refine rules/models for continuous improvement</p>
+        </section>
+      </div>
+    </section>
+    
+
+    <section id="panel-3" class="panel" role="tabpanel" aria-labelledby="tab-3">
+      <div class="card">
+        <h2>Agentic GIS — Urban Policy</h2>
+        <p class="muted">Policy drafting, public consultation & spatial impact assessment using Assistant → Agent → Agentic GIS</p>
+        <section class="card">
+          <h2>Stage-by-Stage</h2>
+
+          <div class="spar-ribbon" aria-label="SPAR mapping">
+            <div class="spar-pill"><span class="spar-badge spar-1">1</span>Sense<span class="spar-sub">• ingest data & context</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-2">2</span>Plan<span class="spar-sub">• decide rules & steps</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-3">3</span>Act<span class="spar-sub">• run tools & workflows</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-4">4</span>Reflect<span class="spar-sub">• learn & improve</span></div>
+          </div>
+
+          
+      <table class="table">
+        <thead>
+          <tr><th>Stage</th><th>Description</th><th>Urban Policy Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+      <td><strong>Assistant</strong></td>
+      <td>Summarizes existing bylaws, compiles references, and drafts outline language.</td>
+      <td>Produces outline with citations (e.g., TOD incentives).</td>
+    </tr>
+<tr>
+      <td><strong>AI Agent</strong></td>
+      <td>Pulls data, runs baseline indicators, and prepares consultation materials.</td>
+      <td>Aggregates demographics, land-use mix, transit access; maps stakeholders; drafts bilingual FAQ & survey forms.</td>
+    </tr>
+<tr>
+      <td><strong>Agentic GIS</strong></td>
+      <td>Multi-agent analysis of spatial impacts and trade-offs; coordinates consultation & revision.</td>
+      <td><ul><li><b>Impact Agent</b>: accessibility, jobs-housing, emissions, equity.</li><li><b>Scenario Agent</b>: zoning/FAR alternatives & KPIs.</li><li><b>Engagement Agent</b>: comment clustering by location.</li><li><b>Policy Agent</b>: final bilingual policy with maps.</li></ul></td>
+    </tr>
+        </tbody>
+      </table>
+    
+          <h3>Key Datasets &amp; Constraints</h3>
+          <div class="chips"><span class="chip">Zoning & FAR</span><span class="chip">Land-Use Mix</span><span class="chip">Transit Catchments</span><span class="chip">Population & Jobs</span><span class="chip">Accessibility Scores</span><span class="chip">Emissions/Air Quality</span><span class="chip">Geo-tagged Comments</span><span class="chip">Amenities/POIs</span><span class="chip">Development Pipeline</span></div>
+          <p class="muted" style="margin-top:10px"><b>SPAR mapping</b> — <b>Sense</b>: SDI/Portal, surveys, comments ·
+            <b>Plan</b>: scenarios & policy criteria · <b>Act</b>: overlays, KPI computation, document generation · <b>Reflect</b>: Evaluate outcomes, track accuracy, and refine rules/models for continuous improvement</p>
+        </section>
+      </div>
+    </section>
+    
+
+    <section id="panel-4" class="panel" role="tabpanel" aria-labelledby="tab-4">
+      <div class="card">
+        <h2>Agentic GIS — Sewerage & Sanitation</h2>
+        <p class="muted">Service Connection, Capacity & Compliance with Assistant → Agent → Agentic GIS</p>
+        <section class="card">
+          <h2>Stage-by-Stage</h2>
+
+          <div class="spar-ribbon" aria-label="SPAR mapping">
+            <div class="spar-pill"><span class="spar-badge spar-1">1</span>Sense<span class="spar-sub">• ingest data & context</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-2">2</span>Plan<span class="spar-sub">• decide rules & steps</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-3">3</span>Act<span class="spar-sub">• run tools & workflows</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-4">4</span>Reflect<span class="spar-sub">• learn & improve</span></div>
+          </div>
+
+          
+      <table class="table">
+        <thead>
+          <tr><th>Stage</th><th>Description</th><th>Utility Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+      <td><strong>Assistant</strong></td>
+      <td>Answers service connection & permit FAQs; guides on documents and fees.</td>
+      <td>Explains as-built drawings, standards, inspection slots.</td>
+    </tr>
+<tr>
+      <td><strong>AI Agent</strong></td>
+      <td>Plans & executes hydraulic and compliance pre-checks via models & APIs.</td>
+      <td>Retrieves upstream/downstream network; checks capacity/slope/backflow; validates spacing/clearances; drafts inspection order.</td>
+    </tr>
+<tr>
+      <td><strong>Agentic GIS</strong></td>
+      <td>Orchestrates agents for network impact, serviceability, and compliance decisions.</td>
+      <td><ul><li><b>Network Agent</b>: trace, simulate capacity & surcharge risk.</li><li><b>Compliance Agent</b>: setbacks from water bodies/roads; material/diameter.</li><li><b>Ops Agent</b>: CCTV/jetting scheduling; updates asset register & work orders.</li></ul></td>
+    </tr>
+        </tbody>
+      </table>
+    
+          <h3>Key Datasets &amp; Constraints</h3>
+          <div class="chips"><span class="chip">Sewer Network (pipes, manholes)</span><span class="chip">WWTP Catchments</span><span class="chip">Inflow/Infiltration Zones</span><span class="chip">DEM/Surface Model</span><span class="chip">Road Network</span><span class="chip">Water Bodies/Coastline</span><span class="chip">Connection Requests</span><span class="chip">As-built Drawings</span><span class="chip">Work Orders/CMMS</span><span class="chip">Permits/NOCs</span></div>
+          <p class="muted" style="margin-top:10px"><b>SPAR mapping</b> — <b>Sense</b>: Asset GIS, SCADA/flow logs, DEM, work-order APIs ·
+            <b>Plan</b>: hydraulic rules, clearance standards · <b>Act</b>: network tracing, simulation, inspections, permits · <b>Reflect</b>: Evaluate outcomes, track accuracy, and refine rules/models for continuous improvement</p>
+        </section>
+      </div>
+    </section>
+    
+
+    <section id="panel-5" class="panel" role="tabpanel" aria-labelledby="tab-5">
+      <div class="card">
+        <h2>Agentic GIS — Environmental & Natural Resources</h2>
+        <p class="muted">EIA Screening, Mitigation & Compliance using Assistant → Agent → Agentic GIS</p>
+        <section class="card">
+          <h2>Stage-by-Stage</h2>
+
+          <div class="spar-ribbon" aria-label="SPAR mapping">
+            <div class="spar-pill"><span class="spar-badge spar-1">1</span>Sense<span class="spar-sub">• ingest data & context</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-2">2</span>Plan<span class="spar-sub">• decide rules & steps</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-3">3</span>Act<span class="spar-sub">• run tools & workflows</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-4">4</span>Reflect<span class="spar-sub">• learn & improve</span></div>
+          </div>
+
+          
+      <table class="table">
+        <thead>
+          <tr><th>Stage</th><th>Description</th><th>Environmental Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+      <td><strong>Assistant</strong></td>
+      <td>Answers compliance & impact questions; guides EIA screening and submissions.</td>
+      <td>Explains required studies, survey windows, protected area constraints, fees.</td>
+    </tr>
+<tr>
+      <td><strong>AI Agent</strong></td>
+      <td>Plans & executes EIA checks with spatial overlays and policy text retrieval.</td>
+      <td>Screens footprint vs protected areas/habitats/water bodies; checks thresholds; drafts mitigation checklist; routes specialists.</td>
+    </tr>
+<tr>
+      <td><strong>Agentic GIS</strong></td>
+      <td>Coordinates agents for impact scoring, mitigation routing, and compliance tracking.</td>
+      <td><ul><li><b>Conservation Agent</b>: proximity/overlap with protected areas & habitats.</li><li><b>Pollution Agent</b>: emissions/wastewater vs permits & receptor buffers.</li><li><b>Compliance Agent</b>: bilingual decision notes; post-approval conditions monitoring.</li></ul></td>
+    </tr>
+        </tbody>
+      </table>
+    
+          <h3>Key Datasets &amp; Constraints</h3>
+          <div class="chips"><span class="chip">Protected Areas</span><span class="chip">Habitat/Vegetation Maps</span><span class="chip">Water Bodies & Wetlands</span><span class="chip">Air/Noise Receptors</span><span class="chip">EIA Guidelines (EN/AR)</span><span class="chip">Industrial Emissions</span><span class="chip">Baseline Surveys</span><span class="chip">Monitoring Stations</span><span class="chip">Permits & Licenses</span><span class="chip">Mitigation Register</span></div>
+          <p class="muted" style="margin-top:10px"><b>SPAR mapping</b> — <b>Sense</b>: environmental layers, monitoring feeds, project footprints, policy text ·
+            <b>Plan</b>: EIA thresholds, receptor buffers, habitat sensitivity, seasonal rules · <b>Act</b>: overlay analysis, buffer checks, mitigation tasks, permit routing · <b>Reflect</b>: Evaluate outcomes, track accuracy, and refine rules/models for continuous improvement</p>
+        </section>
+      </div>
+    </section>
+    
+
+    <section id="panel-6" class="panel" role="tabpanel" aria-labelledby="tab-6">
+      <div class="card">
+        <h2>Agentic GIS — Remote Sensing & Earth Observation</h2>
+        <p class="muted">Change Detection & Feature Extraction via Assistant → Agent → Agentic GIS</p>
+        <section class="card">
+          <h2>Stage-by-Stage</h2>
+
+          <div class="spar-ribbon" aria-label="SPAR mapping">
+            <div class="spar-pill"><span class="spar-badge spar-1">1</span>Sense<span class="spar-sub">• ingest data & context</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-2">2</span>Plan<span class="spar-sub">• decide rules & steps</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-3">3</span>Act<span class="spar-sub">• run tools & workflows</span></div>
+            <div class="spar-pill"><span class="spar-badge spar-4">4</span>Reflect<span class="spar-sub">• learn & improve</span></div>
+          </div>
+
+          
+      <table class="table">
+        <thead>
+          <tr><th>Stage</th><th>Description</th><th>EO Role</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+      <td><strong>Assistant</strong></td>
+      <td>Answers tasking & data FAQs; guides imagery availability and licensing.</td>
+      <td>Suggests sensors (satellite/drone/LiDAR), time windows, GCPs, cost ranges.</td>
+    </tr>
+<tr>
+      <td><strong>AI Agent</strong></td>
+      <td>Plans & executes data ingestion and processing pipelines.</td>
+      <td>Selects sources; preprocessing (orthorectify, atmospheric); change detection/segmentation; prepares services & QA report.</td>
+    </tr>
+<tr>
+      <td><strong>Agentic GIS</strong></td>
+      <td>Orchestrates multi-sensor analytics and feedback-driven model improvement.</td>
+      <td><ul><li><b>Change Agent</b>: built-up expansion/vegetation loss; anomalies.</li><li><b>Segmentation Agent</b>: extract roads/roofs/water; update features.</li><li><b>MLOps Agent</b>: accuracy metrics; retraining triggers.</li></ul></td>
+    </tr>
+        </tbody>
+      </table>
+    
+          <h3>Key Datasets &amp; Constraints</h3>
+          <div class="chips"><span class="chip">Satellite (optical/SAR)</span><span class="chip">Drone Imagery</span><span class="chip">Airborne LiDAR</span><span class="chip">DEM/DSM</span><span class="chip">Ground Control Points</span><span class="chip">Pretrained DL Models</span><span class="chip">Training Labels</span><span class="chip">Change Maps</span><span class="chip">Feature Services</span><span class="chip">Tasking/Archive APIs</span></div>
+          <p class="muted" style="margin-top:10px"><b>SPAR mapping</b> — <b>Sense</b>: EO archives/APIs, tasking, DEM/DSM, labels ·
+            <b>Plan</b>: sensor choice, AOI/temporal logic, model thresholds · <b>Act</b>: preprocessing, inference, publish services · <b>Reflect</b>: Evaluate outcomes, track accuracy, and refine rules/models for continuous improvement</p>
+        </section>
+      </div>
+    </section>
+    
+
+    <footer class="footer">
+      </footer>
+  </div>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+    const panels = Array.from(document.querySelectorAll('.panel'));
+    function activate(idx){
+      tabs.forEach(b => b.setAttribute('aria-selected','false'));
+      panels.forEach(p => p.classList.remove('active'));
+      tabs[idx].setAttribute('aria-selected','true');
+      panels[idx].classList.add('active');
+      panels[idx].setAttribute('tabindex','-1'); panels[idx].focus({preventScroll:true}); panels[idx].removeAttribute('tabindex');
+    }
+    tabs.forEach((t, idx) => t.addEventListener('click', () => activate(idx)));
+    // default first tab
+    activate(0);
+  </script>
+</body>
+</html>
